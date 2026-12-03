@@ -42,7 +42,8 @@ estado_rede: dict[str, dict]    (single source of truth, in-memory)
         "total_pacotes": int,
         "portas_tcp_destino": set[int],
         "portas_udp_destino": set[int],
-        # Sprint 2 will add: "dns_queries": set[str], "snis": set[str]
+        "dns_queries": set[str],   # normalized: .rstrip(".").lower()
+        # Sprint 2 will add: "snis": set[str]
     }
 }
 ```
