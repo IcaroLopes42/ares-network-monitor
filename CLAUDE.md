@@ -43,7 +43,7 @@ estado_rede: dict[str, dict]    (single source of truth, in-memory)
         "portas_tcp_destino": set[int],
         "portas_udp_destino": set[int],
         "dns_queries": set[str],   # normalized: .rstrip(".").lower()
-        # Sprint 2 will add: "snis": set[str]
+        "snis": set[str],          # normalized: .rstrip(".").lower()
     }
 }
 ```
