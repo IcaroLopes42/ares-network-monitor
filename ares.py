@@ -19,7 +19,10 @@ def atualizar_estado(pacote, estado: dict) -> None:
     try:
         ip = pacote.ip.src
     except AttributeError:
-        return
+        try:
+            ip = pacote.ipv6.src
+        except AttributeError:
+            return  # ← sem camada IPv4 nem IPv6 (ex.: ARP), ignora
 
     if ip not in estado:
         estado[ip] = registrar_ip_novo(ip)
