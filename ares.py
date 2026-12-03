@@ -11,7 +11,8 @@ def registrar_ip_novo(ip: str) -> dict:
     return {"total_pacotes": 0,
              "portas_tcp_destino": set(), 
              "portas_udp_destino": set(),
-             "dns_queries": set()
+             "dns_queries": set(),
+             "snis": set()
              }
 
 def atualizar_estado(pacote, estado: dict) -> None:
