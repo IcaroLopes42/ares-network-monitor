@@ -34,6 +34,15 @@ def atualizar_estado(pacote, estado: dict) -> None:
     except AttributeError:
         pass  # ← pacote sem camada UDP, segue em frente
 
+    try:
+        dns = pacote.dns
+        # só consultas: respostas têm o resolvedor como ip.src
+        # flags_response vem como '0'/'1' ou 'False'/'True' conforme o TShark
+        if str(dns.flags_response).lower() not in ("1", "true"):
+            estado[ip]["dns_queries"].add(dns.qry_name.rstrip(".").lower())
+    except AttributeError:
+        pass  # ← pacote sem camada DNS (ou sem qry_name), segue em frente
+
 def capturar_trafego(interface):
 
     loop = asyncio.new_event_loop()
