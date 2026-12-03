@@ -1,65 +1,148 @@
-# 👁️ ARES - Real-Time Network Sentinel & Threat Detection
+# ares-network-monitor
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![Docker Support](https://img.shields.io/badge/docker-ready-blue.svg)](https://www.docker.com/)
+Terminal-based network traffic monitor with state-driven visualization and anomaly detection, written in Python.
+
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Status: Active Development](https://img.shields.io/badge/Status-Active_Development-cyan.svg)]()
+[![CI](https://github.com/IcaroLopes42/ares-network-monitor/actions/workflows/security-pipeline.yml/badge.svg)](https://github.com/IcaroLopes42/ares-network-monitor/actions)
+[![Status](https://img.shields.io/badge/status-active_development-cyan.svg)](#roadmap)
 
-> 🇺🇸 *For the English version, read below. / 🇧🇷 Para a versão em Português, role para baixo.*
-
----
-
-## 🇺🇸 English
-
-**ARES** is a real-time network traffic monitoring and threat detection tool, built in Python and natively designed for the terminal.
-
-Unlike traditional analyzers that generate an infinite cascade of unreadable logs, ARES uses a **state-based architecture**. It sniffs packets using `pyshark` and consolidates the information per IP address into a dynamic, fixed dashboard. It leverages Deep Packet Inspection (DPI) via TLS SNI and DNS to map traffic to actual applications, providing a clean, tactical view of network behavior and instant anomaly detection.
-
-Designed with **DevSecOps** and **SRE** principles in mind, ARES is built to be containerized, automated via CI/CD, and easily integrated into modern observability stacks.
-
-### 🚀 Key Features
-* **State-Based Visualization:** Real-time IP tracking in a fixed UI table, eliminating log clutter.
-* **Application Fingerprinting:** Inspects DNS queries and `Server Name Indication` (SNI) during TLS handshakes to map traffic to apps (e.g., YouTube, WhatsApp, AWS Services).
-* **Tactical Terminal Interface:** Asynchronous panels rendered with the `rich` library directly in the CLI.
-* **Observability & DevOps Ready:** Engineered to export time-series metrics to InfluxDB for Grafana visualization, fully containerized via Docker.
-* **Security & Anomaly Alerts (Upcoming):** Automated warnings for anomalous packet spikes (Flood/DoS) and port scanning.
-
-### 🛠️ Tech Stack
-* **Core:** Python 3, `pyshark` (TShark/Wireshark wrapper), `rich` (TUI), Asyncio.
-* **Observability (Ops):** InfluxDB, Grafana.
-* **Infrastructure & CI/CD:** Docker, GitHub Actions (SAST with Trivy/Bandit), Terraform.
-
-### 🗺️ Development Roadmap
-- [ ] **Sprint 1:** Core capture engine, state dictionary, and CI/CD foundations.
-- [ ] **Sprint 2:** Application identification logic via DNS/SNI.
-- [ ] **Sprint 3:** Asynchronous dashboard rendering using `rich`.
-- [ ] **Sprint 4:** Security module, threat alerts, and garbage collection.
-- [ ] **Sprint 5 (DevSecOps):** Docker Compose environment, InfluxDB exporter, Grafana Dashboards, and IaC (Terraform).
+> 🇧🇷 [Versão em português](./README.pt.md)
 
 ---
 
-## 🇧🇷 Português
+## What it does
 
-O **ARES** é uma ferramenta de monitoramento de tráfego de rede e detecção de ameaças em tempo real, desenhada nativamente para o terminal.
+Most network analyzers dump an infinite stream of packets to the terminal — unreadable by the time you blink. ARES takes a different approach: packets are captured in a background thread, aggregated per source IP in a shared state dictionary, and rendered as a tactical dashboard that tells you *what each host on your network is doing right now*.
 
-Diferente de analisadores tradicionais que geram cascatas de logs ilegíveis, o ARES utiliza uma **arquitetura baseada em estado**. Ele monitora os pacotes usando `pyshark` e consolida as informações por IP em um painel dinâmico. Através de Inspeção Profunda de Pacotes (DPI) via TLS SNI e DNS, ele mapeia o tráfego para aplicativos reais, oferecendo uma visão tática do comportamento da rede.
+On top of that state, the tool infers which application each host is talking to (via TLS SNI and DNS queries) and flags anomalous behavior like port-scanning or traffic floods.
 
-Projetado com foco em **DevSecOps** e **SRE**, o ARES é estruturado para ser containerizado, validado por CI/CD e integrado nativamente a stacks de observabilidade corporativas.
+## Status
 
-### 🚀 Funcionalidades Principais
-* **Visualização Baseada em Estado:** Acompanhamento de IPs em uma tabela fixa, eliminando a poluição visual.
-* **Identificação de Aplicações:** Inspeção de DNS e `Server Name Indication` (SNI) em *handshakes* TLS para mapear aplicativos (ex: YouTube, WhatsApp).
-* **Interface Tática de Terminal:** Painéis assíncronos renderizados com a biblioteca `rich`.
-* **Pronto para Observabilidade (DevOps):** Arquitetado para exportar métricas para o InfluxDB e Grafana, com deploy via Docker.
-* **Detecção de Anomalias (Em breve):** Alertas automatizados para Flood/DoS e varreduras de portas.
+**Active development · Sprint 2 of 5**
 
-### 🗺️ Roadmap de Desenvolvimento
-- [ ] **Sprint 1:** Motor core de captura, dicionário de estado e base de CI/CD.
-- [ ] **Sprint 2:** Lógica de identificação de aplicações via DNS/SNI.
-- [ ] **Sprint 3:** Renderização assíncrona do dashboard com `rich`.
-- [ ] **Sprint 4:** Módulo de segurança, alertas de ameaças e *Garbage Collection*.
-- [ ] **Sprint 5 (DevSecOps):** Ambiente Docker Compose, exportador InfluxDB, Dashboards no Grafana e IaC (Terraform).
+- ✅ **Sprint 1** — Core capture engine, per-IP state dictionary, CI/CD pipeline
+- 🚧 **Sprint 2** — Application fingerprinting via DNS and TLS SNI
+  - ✅ DNS query extraction (closed Dec 2026)
+  - ⏳ TLS SNI extraction (next up)
+  - ⏳ Domain-to-app mapping
+- ⏳ **Sprint 3** — Async TUI dashboard with `rich`
+- ⏳ **Sprint 4** — Anomaly detection (port-scan, flood), garbage collection
+- ⏳ **Sprint 5** — Docker Compose, InfluxDB exporter, Grafana dashboards, Terraform
 
----
-### 📝 License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## Current output
+
+Here is what `python ares.py` prints today. The engine captures packets in a background thread and emits a heartbeat every 100 packets showing the total processed and the number of unique source IPs tracked in the state dictionary.
+
+![ARES current output](./docs/current-output.svg)
+
+The per-packet log is gone — it's a deliberate architectural choice. The source of truth is the in-memory `estado_rede` dict, not the terminal scroll.
+
+## Design target
+
+The TUI below is the Sprint 3 target: a split-pane tactical dashboard rendered with `rich`. It is **not implemented yet**; it exists as a visual spec so the state schema and keybindings converge toward it as the sprints progress.
+
+![ARES design target — not yet implemented](./docs/design-target.svg)
+
+## Architecture
+
+```
+┌─────────────────────────┐
+│  pyshark.LiveCapture    │   background Thread(daemon=True)
+│  (TShark subprocess)    │   with asyncio.new_event_loop()
+└────────────┬────────────┘
+             │ packets
+             ▼
+┌─────────────────────────┐
+│  atualizar_estado()     │   pure function, one packet in,
+│  (ares.py)              │   state mutated in place
+└────────────┬────────────┘
+             │ reads
+             ▼
+┌─────────────────────────┐
+│  estado_rede: dict      │   single source of truth
+│  { ip: {                │   set() for dedup by design
+│    total_pacotes,       │
+│    portas_tcp,          │
+│    portas_udp,          │
+│    dns_queries,         │
+│    ...                  │
+│  }}                     │
+└─────────────────────────┘
+```
+
+**Key decisions:**
+
+- **State over logs.** The dict is the memory of the tool. Every future layer (TUI, alerts, Grafana exporter) reads from it; nothing re-processes packets.
+- **`set()` for ports, destinations, and DNS queries.** Dedup is free and lookup is O(1) — exactly what port-scan detection will need in Sprint 4.
+- **Normalization on ingest.** Ports stored as `int`, domain names lowercased with trailing dot stripped. One canonical form per value prevents `{"443", 443}` or `{"youtube.com", "youtube.com.", "YouTube.com"}` bugs.
+- **Thread-isolated asyncio loop.** `pyshark` runs its own event loop inside the capture thread, so the main thread stays free for the future TUI renderer.
+- **Separation of capture and presentation.** The core engine does not know a terminal exists. In Sprint 5 the same `estado_rede` feeds an InfluxDB exporter without touching the capture code.
+
+## Stack
+
+| Layer | Tools |
+|---|---|
+| Capture | `pyshark` (TShark wrapper) |
+| State | Python stdlib (`dict`, `set`, `threading`, `asyncio`) |
+| TUI *(Sprint 3)* | `rich` |
+| Metrics *(Sprint 5)* | InfluxDB, Grafana |
+| CI/CD | GitHub Actions, `flake8`, `bandit`, CodeQL, Dependabot |
+| Infra *(Sprint 5)* | Docker, Terraform |
+
+## Install
+
+```bash
+git clone https://github.com/IcaroLopes42/ares-network-monitor.git
+cd ares-network-monitor
+python -m venv .venv
+
+# Linux / macOS
+source .venv/bin/activate
+
+# Windows
+.venv\Scripts\Activate.ps1
+
+pip install -r requirements.txt
+```
+
+**TShark is required on the host.** Install it via the Wireshark package for your OS (`sudo apt install tshark` on Debian-derived distros, `brew install wireshark` on macOS, or the Wireshark installer on Windows).
+
+## Run
+
+```bash
+python ares.py
+```
+
+Packet capture requires elevated privileges (`sudo` on Linux/macOS, Administrator terminal on Windows). The default interface is `Wi-Fi` — edit the `INTERFACE` constant in `ares.py` or wait for the CLI flag coming in a later sprint.
+
+## Project structure
+
+```
+ares-network-monitor/
+├── ares.py                    # entry point: capture + state
+├── CLAUDE.md                  # project context for AI coding agents
+├── requirements.txt
+├── docs/
+│   ├── current-output.svg
+│   └── design-target.svg
+├── .github/
+│   └── workflows/
+│       └── security-pipeline.yml
+├── SECURITY.md
+└── LICENSE
+```
+
+## Development
+
+The project uses Conventional Commits in Portuguese (type in English, description in pt-BR) and small, independently reviewable commits. Each issue breaks into 2–4 commits. CI must stay green on `main`; no `--no-verify` bypasses.
+
+Full sprint breakdown lives in [GitHub Issues](https://github.com/IcaroLopes42/ares-network-monitor/issues) and [Milestones](https://github.com/IcaroLopes42/ares-network-monitor/milestones). Architectural context and decision history are in [CLAUDE.md](./CLAUDE.md).
+
+## Security
+
+See [SECURITY.md](./SECURITY.md) for the disclosure policy. ARES captures live network traffic; use it only on networks you own or are authorized to monitor.
+
+## License
+
+MIT — see [LICENSE](./LICENSE).
