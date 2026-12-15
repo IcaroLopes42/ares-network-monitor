@@ -24,8 +24,8 @@ On top of that state, the tool infers which application each host is talking to 
 - ✅ **Sprint 1** — Core capture engine, per-IP state dictionary, CI/CD pipeline
 - 🚧 **Sprint 2** — Application fingerprinting via DNS and TLS SNI
   - ✅ DNS query extraction (closed Dec 2026)
-  - ⏳ TLS SNI extraction (next up)
-  - ⏳ Domain-to-app mapping
+  - ✅ TLS SNI extraction (closed Dec 2026)
+  - ⏳ Domain-to-app mapping (next up)
 - ⏳ **Sprint 3** — Async TUI dashboard with `rich`
 - ⏳ **Sprint 4** — Anomaly detection (port-scan, flood), garbage collection
 - ⏳ **Sprint 5** — Docker Compose, InfluxDB exporter, Grafana dashboards, Terraform
@@ -66,6 +66,7 @@ The TUI below is the Sprint 3 target: a split-pane tactical dashboard rendered w
 │    portas_tcp,          │
 │    portas_udp,          │
 │    dns_queries,         │
+│    snis,                │
 │    ...                  │
 │  }}                     │
 └─────────────────────────┘

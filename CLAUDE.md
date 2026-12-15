@@ -92,9 +92,13 @@ estado_rede: dict[str, dict]    (single source of truth, in-memory)
 
 ### Sprint 2 — issues in flight
 
-- **#5** — Extract DNS queries (`dns.qry_name`) — **next up**
-- **#4** — Extract Server Name Indication from TLS handshakes
-- **#6** — Map technical domains to commercial app names (`googlevideo.com` → YouTube)
+- **#5** — Extract DNS queries (`dns.qry_name`) — ✅ done
+- **#8** — Accept IPv6 source in `atualizar_estado` (bug) — ✅ done
+- **#4** — Extract Server Name Indication from TLS handshakes — ✅ done.
+  Layer is `tls` (the `ssl` name was dropped in TShark 3.0; verified on
+  TShark 4.2.5 + pyshark 0.6). Field arrives with original casing, so
+  normalization is required.
+- **#6** — Map technical domains to commercial app names (`googlevideo.com` → YouTube) — **next up**
 
 **Recommended order for Sprint 2:** #5 → #4 → #6. DNS is simpler (direct string
 access), happens first in real browser traffic (DNS resolves before TLS
@@ -103,7 +107,7 @@ more fragile across pyshark versions. #6 depends on both.
 
 ### Deferred technical debt (track separately, don't let it rot)
 
-- **Issue #7 (not yet filed):** pytest setup + unit tests for `atualizar_estado`.
+- **Issue #7:** pytest setup + unit tests for `atualizar_estado`.
   Should land after Sprint 2 — core engine is small enough to test fully with
   `types.SimpleNamespace` mocks.
 - **CLI flag for interface:** currently hardcoded to `'Wi-Fi'`. Trivial to add
@@ -230,7 +234,7 @@ pkt = SimpleNamespace(
 atualizar_estado(pkt, estado_rede)
 print(estado_rede)
 # Expected: {'192.168.0.42': {'total_pacotes': 1, 'portas_tcp_destino': {443},
-#            'portas_udp_destino': set()}}
+#            'portas_udp_destino': set(), 'dns_queries': set(), 'snis': set()}}
 ```
 
 Each commit in a feature chain is REPL-tested by the author before pushing.
