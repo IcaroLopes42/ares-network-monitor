@@ -47,6 +47,13 @@ def atualizar_estado(pacote, estado: dict) -> None:
     except AttributeError:
         pass  # ← pacote sem camada DNS (ou sem qry_name), segue em frente
 
+    try:
+        # server_name só existe no Client Hello, então ip.src é o cliente
+        sni = pacote.tls.handshake_extensions_server_name
+        estado[ip]["snis"].add(sni.rstrip(".").lower())
+    except AttributeError:
+        pass  # ← pacote sem camada TLS (ou sem SNI), segue em frente
+
 def capturar_trafego(interface):
 
     loop = asyncio.new_event_loop()
