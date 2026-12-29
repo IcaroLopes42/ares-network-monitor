@@ -44,6 +44,7 @@ estado_rede: dict[str, dict]    (single source of truth, in-memory)
         "portas_udp_destino": set[int],
         "dns_queries": set[str],   # normalized: .rstrip(".").lower()
         "snis": set[str],          # normalized: .rstrip(".").lower()
+        "apps": set[str],          # commercial app names mapped from dns/sni (#6)
     }
 }
 ```
@@ -65,11 +66,11 @@ estado_rede: dict[str, dict]    (single source of truth, in-memory)
   processing for DNS-only (UDP) packets.
 - **`estado` as function parameter**, not global reference. Enables unit
   testing with mock dicts without touching global state.
-- **Thread safety:** no `Lock` yet. Deferred to Sprint 3 when the `rich`
-  renderer thread actually starts reading concurrently. Adding a Lock now
+- **Thread safety:** no `Lock` yet. Deferred to Sprint 3 (issue #10) when the
+  `rich` renderer thread actually starts reading concurrently. Adding a Lock now
   without a reader is over-engineering.
 - **Interface hardcoded (`'Wi-Fi'`)** for now. CLI flag via `argparse` is
-  queued as a separate issue (not blocker for Sprint 2).
+  queued as issue #9 (not a blocker for Sprint 2).
 
 ---
 
@@ -98,23 +99,39 @@ estado_rede: dict[str, dict]    (single source of truth, in-memory)
   Layer is `tls` (the `ssl` name was dropped in TShark 3.0; verified on
   TShark 4.2.5 + pyshark 0.6). Field arrives with original casing, so
   normalization is required.
-- **#6** — Map technical domains to commercial app names (`googlevideo.com` → YouTube) — **next up**
+- **#6** — Map technical domains to commercial app names (`googlevideo.com` → YouTube)
+  — 🚧 **in progress**: the `apps` field is already in the schema; the mapping
+  engine (`identificar_app`) and the call that populates `apps` are still to build.
+- **#20** — Extract SNI over QUIC (HTTP/3) — ⏳ open. Current SNI extraction only
+  covers TLS-over-TCP (`pacote.tls.handshake_extensions_server_name`); QUIC traffic
+  carries it in `pacote.quic.tls_handshake_extensions_server_name`.
 
 **Recommended order for Sprint 2:** #5 → #4 → #6. DNS is simpler (direct string
 access), happens first in real browser traffic (DNS resolves before TLS
 handshake), and gives quick wins. SNI is nested in TLS handshake extensions,
 more fragile across pyshark versions. #6 depends on both.
 
-### Deferred technical debt (track separately, don't let it rot)
+### Deferred technical debt (now tracked as issues)
 
 - **Issue #7:** pytest setup + unit tests for `atualizar_estado`.
-  Should land after Sprint 2 — core engine is small enough to test fully with
-  `types.SimpleNamespace` mocks.
-- **CLI flag for interface:** currently hardcoded to `'Wi-Fi'`. Trivial to add
-  with `argparse`. File as its own issue when ready.
+  Core engine is small enough to test fully with `types.SimpleNamespace` mocks.
+- **Issue #9:** CLI flag (`argparse`) for the interface, currently hardcoded to `'Wi-Fi'`.
 - **Heartbeat print in `capturar_trafego`:** temporary debug output every 100
-  packets. Remove when Sprint 3 TUI renders state continuously. Marked with
-  `# TODO(sprint-3): remove heartbeat` in source.
+  packets. Removed as part of issue #14 (Sprint 3), when the TUI renders state
+  continuously. Marked with `# TODO(sprint-3): remove heartbeat` in source.
+
+### Backlog to portfolio-ready (open issues + milestones)
+
+Scope agreed with the owner: ship through Sprint 4 (Sprint 5 infra is a bonus,
+not required for the portfolio). Issues are grouped under GitHub milestones.
+
+- **Finish Sprint 2:** #6 (app mapping), #20 (QUIC SNI), #7 (tests), #9 (CLI flag).
+- **Milestone "Sprint 3 — TUI tática (rich)":** #10 (Lock / thread safety),
+  #11 (TUI skeleton, 3 panes), #12 (IP table), #13 (IP detail pane),
+  #14 (alerts bar + keybindings).
+- **Milestone "Sprint 4 — Detecção de anomalias":** #15 (rule engine),
+  #16 (port-scan), #17 (flood), #18 (suspicious DNS / DGA-exfil),
+  #19 (garbage collection of idle IPs).
 
 ---
 
