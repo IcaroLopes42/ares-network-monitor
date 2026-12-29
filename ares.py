@@ -94,6 +94,15 @@ def atualizar_estado(pacote, estado: dict) -> None:
     except AttributeError:
         pass  # ← pacote sem camada TLS (ou sem SNI), segue em frente
 
+    try:
+        # QUIC (HTTP/3) embute o TLS na própria camada; não há pacote.tls
+        sni = pacote.quic.tls_handshake_extensions_server_name
+        dominio = sni.rstrip(".").lower()
+        estado[ip]["snis"].add(dominio)
+        registrar_app(dominio, estado[ip])
+    except AttributeError:
+        pass  # ← pacote sem camada QUIC (ou sem SNI), segue em frente
+
 def capturar_trafego(interface):
 
     loop = asyncio.new_event_loop()
