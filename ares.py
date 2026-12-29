@@ -6,6 +6,35 @@ import time
 INTERFACE = 'Wi-Fi'
 estado_rede: dict = {}
 
+# sufixo de domínio → nome comercial do app
+ASSINATURAS_APPS: dict[str, str] = {
+    "googlevideo.com": "YouTube",
+    "youtube.com": "YouTube",
+    "ytimg.com": "YouTube",
+    "nflxvideo.net": "Netflix",
+    "netflix.com": "Netflix",
+    "whatsapp.net": "WhatsApp",
+    "whatsapp.com": "WhatsApp",
+    "spotify.com": "Spotify",
+    "scdn.co": "Spotify",
+    "discord.com": "Discord",
+    "discordapp.com": "Discord",
+    "instagram.com": "Instagram",
+    "cdninstagram.com": "Instagram",
+    "github.com": "GitHub",
+}
+
+
+def identificar_app(dominio: str) -> str | None:
+    "Retorna o app cuja assinatura casa com um sufixo do domínio, ou None"
+    rotulos = dominio.rstrip(".").lower().split(".")
+    # do mais específico ao mais genérico; corta só em '.', nunca no meio
+    for i in range(len(rotulos)):
+        app = ASSINATURAS_APPS.get(".".join(rotulos[i:]))
+        if app:
+            return app
+    return None
+
 def registrar_ip_novo(ip: str) -> dict:
     "Retorna o schema inicial do estado para um IP recem visto"
     return {"total_pacotes": 0,
