@@ -123,6 +123,8 @@ ares-network-monitor/
 ├── ares.py                    # entrypoint: captura + estado
 ├── CLAUDE.md                  # contexto do projeto para agentes de IA
 ├── requirements.txt
+├── pytest.ini
+├── tests/                     # testes unitários (pytest)
 ├── docs/
 │   ├── current-output.svg
 │   └── design-target.svg

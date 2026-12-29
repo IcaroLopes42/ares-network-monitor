@@ -112,8 +112,7 @@ more fragile across pyshark versions. #6 depends on both.
 
 ### Deferred technical debt (now tracked as issues)
 
-- **Issue #7:** pytest setup + unit tests for `atualizar_estado`.
-  Core engine is small enough to test fully with `types.SimpleNamespace` mocks.
+- **Issue #7:** pytest setup + unit tests for `atualizar_estado` — ✅ done
 - **Issue #9:** CLI flag (`argparse`) for the interface, currently hardcoded to `'Wi-Fi'`.
 - **Heartbeat print in `capturar_trafego`:** temporary debug output every 100
   packets. Removed as part of issue #14 (Sprint 3), when the TUI renders state
@@ -124,7 +123,7 @@ more fragile across pyshark versions. #6 depends on both.
 Scope agreed with the owner: ship through Sprint 4 (Sprint 5 infra is a bonus,
 not required for the portfolio). Issues are grouped under GitHub milestones.
 
-- **Finish Sprint 2:** #20 (QUIC SNI), #7 (tests), #9 (CLI flag).
+- **Finish Sprint 2:** #20 (QUIC SNI), #9 (CLI flag).
 - **Milestone "Sprint 3 — TUI tática (rich)":** #10 (Lock / thread safety),
   #11 (TUI skeleton, 3 panes), #12 (IP table), #13 (IP detail pane),
   #14 (alerts bar + keybindings).
@@ -183,6 +182,7 @@ GitHub Actions workflow at `.github/workflows/security-pipeline.yml`.
 **Built from scratch, not scaffolded.** Includes:
 
 - `flake8` (lint)
+- `pytest` (unit tests)
 - `bandit` (SAST — Python security static analysis)
 - CodeQL (deep semantic security analysis, GitHub's own engine)
 - Dependabot (dependency vulnerability alerts)
@@ -237,23 +237,23 @@ same work session — don't stack commits on top.
 
 ## Testing approach
 
-No pytest suite yet (debt tracked above). For now, manual REPL testing is the
-standard before every commit:
+Pytest suite in `tests/`, run by CI on every push to `main`. Run it locally
+before every commit:
 
-```python
-from ares import atualizar_estado, estado_rede
-from types import SimpleNamespace
-pkt = SimpleNamespace(
-    ip=SimpleNamespace(src="192.168.0.42"),
-    tcp=SimpleNamespace(dstport="443"),
-)
-atualizar_estado(pkt, estado_rede)
-print(estado_rede)
-# Expected: {'192.168.0.42': {'total_pacotes': 1, 'portas_tcp_destino': {443},
-#            'portas_udp_destino': set(), 'dns_queries': set(), 'snis': set()}}
+```bash
+python -m pytest
 ```
 
-Each commit in a feature chain is REPL-tested by the author before pushing.
+- `tests/conftest.py`: fixtures `estado` (fresh dict per test) and `criar_pacote`
+  (factory of `SimpleNamespace` packets; a layer that was not requested raises
+  `AttributeError`, like pyshark).
+- `tests/test_identificar_app.py`: suffix match and label boundary cases.
+- `tests/test_atualizar_estado.py`: ports, IPv6, DNS, SNI and app mapping.
+
+`bandit` skips `tests/` because pytest relies on `assert` (B101).
+
+**Known limit:** the mocks assume pyshark's field names. A field renamed in a new
+pyshark/TShark version passes the tests and still breaks live capture.
 
 ---
 

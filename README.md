@@ -124,6 +124,8 @@ ares-network-monitor/
 ├── ares.py                    # entry point: capture + state
 ├── CLAUDE.md                  # project context for AI coding agents
 ├── requirements.txt
+├── pytest.ini
+├── tests/                     # unit tests (pytest)
 ├── docs/
 │   ├── current-output.svg
 │   └── design-target.svg
