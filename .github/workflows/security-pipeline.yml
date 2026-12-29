@@ -29,5 +29,8 @@ jobs:
       - name: Rodar o linter
         run: flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
 
+      - name: Rodar os testes
+        run: python -m pytest
+
       - name: Rodar o scanner de segurança
         run: bandit -r . -x ./tests
