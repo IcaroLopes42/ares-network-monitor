@@ -45,6 +45,12 @@ def registrar_ip_novo(ip: str) -> dict:
              "apps": set()
              }
 
+def registrar_app(dominio: str, registro: dict) -> None:
+    "Adiciona a apps o app do domínio, se houver assinatura"
+    app = identificar_app(dominio)
+    if app:
+        registro["apps"].add(app)
+
 def atualizar_estado(pacote, estado: dict) -> None:
     try:
         ip = pacote.ip.src
@@ -73,14 +79,18 @@ def atualizar_estado(pacote, estado: dict) -> None:
         # só consultas: respostas têm o resolvedor como ip.src
         # flags_response vem como '0'/'1' ou 'False'/'True' conforme o TShark
         if str(dns.flags_response).lower() not in ("1", "true"):
-            estado[ip]["dns_queries"].add(dns.qry_name.rstrip(".").lower())
+            dominio = dns.qry_name.rstrip(".").lower()
+            estado[ip]["dns_queries"].add(dominio)
+            registrar_app(dominio, estado[ip])
     except AttributeError:
         pass  # ← pacote sem camada DNS (ou sem qry_name), segue em frente
 
     try:
         # server_name só existe no Client Hello, então ip.src é o cliente
         sni = pacote.tls.handshake_extensions_server_name
-        estado[ip]["snis"].add(sni.rstrip(".").lower())
+        dominio = sni.rstrip(".").lower()
+        estado[ip]["snis"].add(dominio)
+        registrar_app(dominio, estado[ip])
     except AttributeError:
         pass  # ← pacote sem camada TLS (ou sem SNI), segue em frente
 
