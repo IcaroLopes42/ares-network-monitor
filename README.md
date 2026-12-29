@@ -26,6 +26,7 @@ On top of that state, the tool infers which application each host is talking to 
   - ✅ DNS query extraction (closed Dec 2026)
   - ✅ TLS SNI extraction (closed Dec 2026)
   - ✅ Domain-to-app mapping (closed Dec 2026)
+  - ✅ SNI over QUIC / HTTP/3 (closed Dec 2026)
 - ⏳ **Sprint 3** — Async TUI dashboard with `rich`
 - ⏳ **Sprint 4** — Anomaly detection (port-scan, flood), garbage collection
 - ⏳ **Sprint 5** — Docker Compose, InfluxDB exporter, Grafana dashboards, Terraform
