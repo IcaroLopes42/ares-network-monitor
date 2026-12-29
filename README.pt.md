@@ -24,8 +24,8 @@ Em cima desse estado, a ferramenta identifica qual aplicação cada host está u
 - ✅ **Sprint 1** — Motor de captura, dicionário de estado por IP, pipeline CI/CD
 - 🚧 **Sprint 2** — Identificação de aplicações via DNS e TLS SNI
   - ✅ Extração de queries DNS (fechada em dez/2026)
-  - ⏳ Extração de TLS SNI (próxima)
-  - ⏳ Mapeamento domínio → aplicação
+  - ✅ Extração de TLS SNI (fechada em dez/2026)
+  - ✅ Mapeamento domínio → aplicação (fechado em dez/2026)
 - ⏳ **Sprint 3** — Dashboard assíncrono no terminal com `rich`
 - ⏳ **Sprint 4** — Detecção de anomalias (port-scan, flood), garbage collection
 - ⏳ **Sprint 5** — Docker Compose, exportador InfluxDB, dashboards Grafana, Terraform

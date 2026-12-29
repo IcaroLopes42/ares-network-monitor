@@ -25,7 +25,7 @@ On top of that state, the tool infers which application each host is talking to 
 - 🚧 **Sprint 2** — Application fingerprinting via DNS and TLS SNI
   - ✅ DNS query extraction (closed Dec 2026)
   - ✅ TLS SNI extraction (closed Dec 2026)
-  - ⏳ Domain-to-app mapping (next up)
+  - ✅ Domain-to-app mapping (closed Dec 2026)
 - ⏳ **Sprint 3** — Async TUI dashboard with `rich`
 - ⏳ **Sprint 4** — Anomaly detection (port-scan, flood), garbage collection
 - ⏳ **Sprint 5** — Docker Compose, InfluxDB exporter, Grafana dashboards, Terraform

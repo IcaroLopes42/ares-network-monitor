@@ -100,8 +100,7 @@ estado_rede: dict[str, dict]    (single source of truth, in-memory)
   TShark 4.2.5 + pyshark 0.6). Field arrives with original casing, so
   normalization is required.
 - **#6** — Map technical domains to commercial app names (`googlevideo.com` → YouTube)
-  — 🚧 **in progress**: the `apps` field is already in the schema; the mapping
-  engine (`identificar_app`) and the call that populates `apps` are still to build.
+  — ✅ done
 - **#20** — Extract SNI over QUIC (HTTP/3) — ⏳ open. Current SNI extraction only
   covers TLS-over-TCP (`pacote.tls.handshake_extensions_server_name`); QUIC traffic
   carries it in `pacote.quic.tls_handshake_extensions_server_name`.
@@ -125,7 +124,7 @@ more fragile across pyshark versions. #6 depends on both.
 Scope agreed with the owner: ship through Sprint 4 (Sprint 5 infra is a bonus,
 not required for the portfolio). Issues are grouped under GitHub milestones.
 
-- **Finish Sprint 2:** #6 (app mapping), #20 (QUIC SNI), #7 (tests), #9 (CLI flag).
+- **Finish Sprint 2:** #20 (QUIC SNI), #7 (tests), #9 (CLI flag).
 - **Milestone "Sprint 3 — TUI tática (rich)":** #10 (Lock / thread safety),
   #11 (TUI skeleton, 3 panes), #12 (IP table), #13 (IP detail pane),
   #14 (alerts bar + keybindings).
