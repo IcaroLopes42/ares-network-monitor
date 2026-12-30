@@ -5,7 +5,7 @@ Also useful for new human contributors.
 
 **Repository:** https://github.com/IcaroLopes42/ares-network-monitor
 **Owner:** Ícaro Lopes dos Santos Santana
-**Status:** Active development, Sprint 2 of 5
+**Status:** Active development, Sprint 3 of 5
 
 ---
 
@@ -79,8 +79,8 @@ estado_rede: dict[str, dict]    (single source of truth, in-memory)
 | Sprint | Scope | Status |
 |---|---|---|
 | 1 | Capture engine, state dict, CI/CD foundation | ✅ Done |
-| 2 | Application fingerprinting via DNS and TLS SNI | 🚧 Current |
-| 3 | Async TUI dashboard with `rich` | ⏳ |
+| 2 | Application fingerprinting via DNS and TLS SNI | ✅ Done |
+| 3 | Async TUI dashboard with `rich` | 🚧 Current |
 | 4 | Anomaly detection (port-scan, flood), garbage collection | ⏳ |
 | 5 | Docker Compose, InfluxDB exporter, Grafana dashboards, Terraform | ⏳ |
 
@@ -91,7 +91,7 @@ estado_rede: dict[str, dict]    (single source of truth, in-memory)
 - **#3** — Per-IP state dictionary (closed by the three commits that built
   `registrar_ip_novo`, `atualizar_estado`, and loop integration)
 
-### Sprint 2 — issues in flight
+### Sprint 2 — completed issues
 
 - **#5** — Extract DNS queries (`dns.qry_name`) — ✅ done
 - **#8** — Accept IPv6 source in `atualizar_estado` (bug) — ✅ done
