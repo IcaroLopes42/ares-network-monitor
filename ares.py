@@ -1,3 +1,4 @@
+import argparse
 import pyshark
 import asyncio
 import threading
@@ -119,11 +120,30 @@ def capturar_trafego(interface):
         if contador_pacotes % 100 == 0:
             print(f"[ARES] {contador_pacotes} pacotes processados · {len(estado_rede)} IPs únicos")
 
+def ler_argumentos(argv: list[str] | None = None) -> argparse.Namespace:
+    "Lê as opções da linha de comando"
+    parser = argparse.ArgumentParser(
+        description="ARES: monitor de tráfego de rede no terminal.",
+        add_help=False,  # o -h padrão do argparse sai em inglês
+    )
+    opcoes = parser.add_argument_group("opções")
+    opcoes.add_argument("-h", "--help", action="help", help="mostra esta ajuda e sai")
+    opcoes.add_argument(
+        "-i", "--interface",
+        default=INTERFACE,
+        metavar="NOME",
+        help="interface de captura (padrão: %(default)s, nome comum no Windows). "
+             "No Linux, informe a sua: wlan0, eth0... Para listar: tshark -D",
+    )
+    return parser.parse_args(argv)
+
 if __name__ == '__main__':
+    argumentos = ler_argumentos()
+
     # Configura e inicia a Thread em background
     thread_captura = threading.Thread(
         target=capturar_trafego, 
-        args=(INTERFACE,), 
+        args=(argumentos.interface,), 
         daemon=True
     )
     thread_captura.start()
