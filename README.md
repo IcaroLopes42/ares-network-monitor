@@ -113,10 +113,16 @@ pip install -r requirements.txt
 ## Run
 
 ```bash
+# Windows (default interface: Wi-Fi)
 python ares.py
+
+# Linux: pass your interface (wlan0, eth0...)
+sudo .venv/bin/python ares.py --interface wlan0
 ```
 
-Packet capture requires elevated privileges (`sudo` on Linux/macOS, Administrator terminal on Windows). The default interface is `Wi-Fi` — edit the `INTERFACE` constant in `ares.py` or wait for the CLI flag coming in a later sprint.
+Packet capture requires elevated privileges (`sudo` on Linux/macOS, Administrator terminal on Windows).
+
+The default interface, `Wi-Fi`, is the usual name on **Windows**. On Linux that name does not exist, so `--interface` (or `-i`) is required. Run `tshark -D` to list the available interfaces.
 
 ## Project structure
 

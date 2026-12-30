@@ -69,8 +69,8 @@ estado_rede: dict[str, dict]    (single source of truth, in-memory)
 - **Thread safety:** no `Lock` yet. Deferred to Sprint 3 (issue #10) when the
   `rich` renderer thread actually starts reading concurrently. Adding a Lock now
   without a reader is over-engineering.
-- **Interface hardcoded (`'Wi-Fi'`)** for now. CLI flag via `argparse` is
-  queued as issue #9 (not a blocker for Sprint 2).
+- **Interface chosen via `--interface`/`-i`** (`argparse`). The default `'Wi-Fi'` is
+  the usual Windows name; on Linux the flag is required (`wlan0`, `eth0`...).
 
 ---
 
@@ -113,7 +113,7 @@ more fragile across pyshark versions. #6 depends on both.
 ### Deferred technical debt (now tracked as issues)
 
 - **Issue #7:** pytest setup + unit tests for `atualizar_estado` — ✅ done
-- **Issue #9:** CLI flag (`argparse`) for the interface, currently hardcoded to `'Wi-Fi'`.
+- **Issue #9:** CLI flag (`argparse`) for the interface — ✅ done
 - **Heartbeat print in `capturar_trafego`:** temporary debug output every 100
   packets. Removed as part of issue #14 (Sprint 3), when the TUI renders state
   continuously. Marked with `# TODO(sprint-3): remove heartbeat` in source.
@@ -123,10 +123,10 @@ more fragile across pyshark versions. #6 depends on both.
 Scope agreed with the owner: ship through Sprint 4 (Sprint 5 infra is a bonus,
 not required for the portfolio). Issues are grouped under GitHub milestones.
 
-- **Finish Sprint 2:** #9 (CLI flag).
 - **Milestone "Sprint 3 — TUI tática (rich)":** #10 (Lock / thread safety),
   #11 (TUI skeleton, 3 panes), #12 (IP table), #13 (IP detail pane),
-  #14 (alerts bar + keybindings).
+  #14 (alerts bar + keybindings), #21 (host identity: one machine, several IPs;
+  design decision needed before #12).
 - **Milestone "Sprint 4 — Detecção de anomalias":** #15 (rule engine),
   #16 (port-scan), #17 (flood), #18 (suspicious DNS / DGA-exfil),
   #19 (garbage collection of idle IPs).
@@ -249,6 +249,7 @@ python -m pytest
   `AttributeError`, like pyshark).
 - `tests/test_identificar_app.py`: suffix match and label boundary cases.
 - `tests/test_atualizar_estado.py`: ports, IPv6, DNS, SNI and app mapping.
+- `tests/test_ler_argumentos.py`: CLI flags and `--help`.
 
 `bandit` skips `tests/` because pytest relies on `assert` (B101).
 

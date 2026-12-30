@@ -112,10 +112,16 @@ pip install -r requirements.txt
 ## Execução
 
 ```bash
+# Windows (interface padrão: Wi-Fi)
 python ares.py
+
+# Linux: informe a sua interface (wlan0, eth0...)
+sudo .venv/bin/python ares.py --interface wlan0
 ```
 
-Captura de pacotes exige privilégios elevados (`sudo` no Linux/macOS, terminal como Administrador no Windows). A interface padrão é `Wi-Fi` — edita a constante `INTERFACE` no `ares.py` ou aguarda a flag de CLI de uma sprint futura.
+Captura de pacotes exige privilégios elevados (`sudo` no Linux/macOS, terminal como Administrador no Windows).
+
+A interface padrão, `Wi-Fi`, é o nome comum no **Windows**. No Linux esse nome não existe, então é preciso passar `--interface` (ou `-i`). Para listar as interfaces disponíveis, rode `tshark -D`.
 
 ## Estrutura do projeto
 
